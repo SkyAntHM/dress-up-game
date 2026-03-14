@@ -96,6 +96,8 @@ body {
         0 4px 15px rgba(0, 0, 0, 0.05);
     border: 3px solid rgba(255, 182, 193, 0.3);
     transition: var(--transition);
+    position: relative;
+    overflow: hidden;
 }
 
 .character-frame:hover {
@@ -218,7 +220,7 @@ body {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 20;
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -226,11 +228,12 @@ body {
 }
 
 .accessory-img {
-    width: 90%;
-    height: 90%;
+    width: 40%;
+    height: 40%;
     object-fit: contain;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 1;
+    position: absolute;
 }
 
 .accessory-img.hidden {
@@ -241,10 +244,16 @@ body {
 /* Accessory Positioning */
 .accessory-img[data-type="bow"] {
     transform-origin: top center;
+    top: 5%;
+    width: 35%;
+    height: 35%;
 }
 
 .accessory-img[data-type="glasses"] {
-    transform-origin: center 35%;
+    transform-origin: center;
+    top: 28%;
+    width: 45%;
+    height: 25%;
 }
 
 /* Outfit Preview Panel */
@@ -435,6 +444,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    position: relative;
+    z-index: 100;
 }
 
 /* Summary Panel */
@@ -587,6 +598,7 @@ body {
     padding: 8px;
     position: relative;
     overflow: hidden;
+    z-index: 10;
 }
 
 .option-item:hover {
