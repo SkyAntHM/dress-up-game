@@ -94,6 +94,89 @@ body {
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
+/* Background Switcher */
+.background-switcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.background-switcher span {
+    font-weight: 500;
+    color: #666;
+}
+
+.bg-options {
+    display: flex;
+    gap: 8px;
+}
+
+.bg-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.bg-btn:hover {
+    transform: scale(1.15);
+}
+
+.bg-btn.active {
+    box-shadow: 0 0 0 3px var(--primary-color), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Expression Switcher */
+.expression-switcher {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.expression-switcher span {
+    font-weight: 500;
+    color: #666;
+}
+
+.expr-options {
+    display: flex;
+    gap: 8px;
+}
+
+.expr-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background: white;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expr-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-light);
+}
+
+.expr-btn.active {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(255, 105, 180, 0.1));
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+}
+
 /* Animation classes */
 .outfit-change {
     animation: bounce 0.5s ease;

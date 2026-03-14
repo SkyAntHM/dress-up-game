@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>✨ Kawaii Dress-Up Game ✨</title>
+    <title>✨ 可爱换装小游戏 ✨</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="game-container">
         <header class="game-header">
-            <h1>✨ Kawaii Dress-Up ✨</h1>
-            <p class="subtitle">Create your perfect anime girl!</p>
+            <h1>✨ 可爱换装 ✨</h1>
+            <p class="subtitle">打造你的专属动漫女孩！</p>
         </header>
 
         <main class="game-main">
             <!-- Character Preview Panel -->
             <div class="preview-panel">
-                <div class="character-container">
+                <div class="character-container" id="character-container">
                     <svg id="character-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <!-- Skin Gradients -->
@@ -144,7 +144,7 @@
                             <ellipse cx="200" cy="145" rx="3" ry="2" fill="#E8A090"/>
                             
                             <!-- Mouth -->
-                            <path d="M190 160 Q200 168 210 160" fill="none" stroke="#D47070" stroke-width="2.5" stroke-linecap="round"/>
+                            <path id="mouth" d="M190 160 Q200 168 210 160" fill="none" stroke="#D47070" stroke-width="2.5" stroke-linecap="round"/>
                             
                             <!-- Front Hair Layer -->
                             <g id="front-hair-group">
@@ -164,8 +164,34 @@
                     </svg>
                 </div>
                 
+                <!-- Background Switcher -->
+                <div class="background-switcher">
+                    <span>背景：</span>
+                    <div class="bg-options">
+                        <button class="bg-btn active" data-bg="pink" style="background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);"></button>
+                        <button class="bg-btn" data-bg="blue" style="background: linear-gradient(135deg, #e8f4ff 0%, #d0e8ff 100%);"></button>
+                        <button class="bg-btn" data-bg="purple" style="background: linear-gradient(135deg, #f0e8ff 0%, #e8d8ff 100%);"></button>
+                        <button class="bg-btn" data-bg="green" style="background: linear-gradient(135deg, #e8fff0 0%, #d0ffe0 100%);"></button>
+                        <button class="bg-btn" data-bg="yellow" style="background: linear-gradient(135deg, #fffbe8 0%, #fff5d0 100%);"></button>
+                        <button class="bg-btn" data-bg="dark" style="background: linear-gradient(135deg, #2a1f3d 0%, #1a1025 100%);"></button>
+                    </div>
+                </div>
+                
+                <!-- Expression Switcher -->
+                <div class="expression-switcher">
+                    <span>表情：</span>
+                    <div class="expr-options">
+                        <button class="expr-btn active" data-expr="happy" title="开心">😊</button>
+                        <button class="expr-btn" data-expr="smile" title="微笑">🙂</button>
+                        <button class="expr-btn" data-expr="wink" title="眨眼">😉</button>
+                        <button class="expr-btn" data-expr="surprised" title="惊讶">😮</button>
+                        <button class="expr-btn" data-expr="love" title="喜欢">😍</button>
+                        <button class="expr-btn" data-expr="sleepy" title="困倦">😴</button>
+                    </div>
+                </div>
+                
                 <button id="save-btn" class="save-button">
-                    📸 Save Character
+                    📸 保存形象
                 </button>
             </div>
 
@@ -173,22 +199,22 @@
             <div class="controls-panel">
                 <!-- Category Tabs -->
                 <div class="tabs">
-                    <button class="tab-btn active" data-category="hair">💇 Hair</button>
-                    <button class="tab-btn" data-category="clothes">👗 Clothes</button>
-                    <button class="tab-btn" data-category="shoes">👠 Shoes</button>
-                    <button class="tab-btn" data-category="accessories">🎀 Accessories</button>
+                    <button class="tab-btn active" data-category="hair">💇 发型</button>
+                    <button class="tab-btn" data-category="clothes">👗 服装</button>
+                    <button class="tab-btn" data-category="shoes">👠 鞋子</button>
+                    <button class="tab-btn" data-category="accessories">🎀 配饰</button>
                 </div>
 
                 <!-- Tab Content -->
                 <div class="tab-content">
                     <!-- Hair Tab -->
                     <div id="hair-tab" class="category-panel active">
-                        <h3>Choose Hairstyle</h3>
+                        <h3>选择发型</h3>
                         <div class="options-grid" id="hair-options">
                             <!-- Hair options will be generated by JS -->
                         </div>
                         <div class="color-picker-section">
-                            <h4>Hair Color</h4>
+                            <h4>发色</h4>
                             <div class="color-grid" id="hair-colors">
                                 <!-- Color options -->
                             </div>
@@ -198,12 +224,12 @@
 
                     <!-- Clothes Tab -->
                     <div id="clothes-tab" class="category-panel">
-                        <h3>Choose Outfit</h3>
+                        <h3>选择服装</h3>
                         <div class="options-grid" id="clothes-options">
                             <!-- Clothes options -->
                         </div>
                         <div class="color-picker-section">
-                            <h4>Outfit Color</h4>
+                            <h4>服装颜色</h4>
                             <div class="color-grid" id="clothes-colors"></div>
                             <input type="color" id="clothes-custom-color" class="custom-color" value="#FF69B4">
                         </div>
@@ -211,12 +237,12 @@
 
                     <!-- Shoes Tab -->
                     <div id="shoes-tab" class="category-panel">
-                        <h3>Choose Shoes</h3>
+                        <h3>选择鞋子</h3>
                         <div class="options-grid" id="shoes-options">
                             <!-- Shoes options -->
                         </div>
                         <div class="color-picker-section">
-                            <h4>Shoes Color</h4>
+                            <h4>鞋子颜色</h4>
                             <div class="color-grid" id="shoes-colors"></div>
                             <input type="color" id="shoes-custom-color" class="custom-color" value="#FF1493">
                         </div>
@@ -224,12 +250,12 @@
 
                     <!-- Accessories Tab -->
                     <div id="accessories-tab" class="category-panel">
-                        <h3>Choose Accessories</h3>
+                        <h3>选择配饰</h3>
                         <div class="options-grid" id="accessories-options">
                             <!-- Accessories options -->
                         </div>
                         <div class="color-picker-section">
-                            <h4>Accessory Color</h4>
+                            <h4>配饰颜色</h4>
                             <div class="color-grid" id="accessories-colors"></div>
                             <input type="color" id="accessories-custom-color" class="custom-color" value="#FFD700">
                         </div>
@@ -238,7 +264,7 @@
 
                 <!-- Reset Button -->
                 <button id="reset-btn" class="reset-button">
-                    🔄 Reset All
+                    🔄 重置全部
                 </button>
             </div>
         </main>
