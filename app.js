@@ -159,8 +159,8 @@ function setupOutfitOptions() {
             // 更新角色图片
             const outfit = OUTFITS[key];
             if (outfit) {
-                elements.characterBase.src = `assets/${outfit.file}`;
-                elements.currentOutfitImg.src = `assets/${outfit.file}`;
+                elements.characterBase.src = `./assets/${outfit.file}`;
+                elements.currentOutfitImg.src = `./assets/${outfit.file}`;
                 elements.currentOutfitName.textContent = outfit.name;
             }
             
@@ -195,7 +195,7 @@ function setupAccessoryOptions() {
                 if (key === 'none') {
                     elements.accessoryImg.classList.add('hidden');
                 } else {
-                    elements.accessoryImg.src = `assets/${accessory.file}`;
+                    elements.accessoryImg.src = `./assets/${accessory.file}`;
                     elements.accessoryImg.dataset.type = key;
                     elements.accessoryImg.classList.remove('hidden');
                 }
@@ -520,7 +520,7 @@ function exportCharacter() {
     if (state.accessory !== 'none') {
         const accessory = ACCESSORIES[state.accessory];
         imagesToLoad.push({
-            src: `assets/${accessory.file}`,
+            src: `./assets/${accessory.file}`,
             filter: getFilterString(),
             x: 100,
             y: 100,
@@ -629,11 +629,11 @@ function resetCharacter() {
     });
     
     // 重置图片
-    elements.characterBase.src = 'assets/character_base.png';
-    elements.currentOutfitImg.src = 'assets/character_base.png';
+    elements.characterBase.src = './assets/character_base.png';
+    elements.currentOutfitImg.src = './assets/character_base.png';
     elements.currentOutfitName.textContent = '粉色洛丽塔';
     
-    elements.accessoryImg.src = 'assets/accessories_bow.png';
+    elements.accessoryImg.src = './assets/accessories_bow.png';
     elements.accessoryImg.dataset.type = 'bow';
     elements.accessoryImg.classList.remove('hidden');
     
