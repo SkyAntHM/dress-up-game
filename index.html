@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Kawaii Dress-Up Game ✨</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>✨ Kawaii Dress-Up ✨</h1>
+            <p class="subtitle">Create your perfect anime girl!</p>
+        </header>
+
+        <main class="game-main">
+            <!-- Character Preview Panel -->
+            <div class="preview-panel">
+                <div class="character-container">
+                    <svg id="character-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Skin Gradients -->
+                            <linearGradient id="skinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFE4D6"/>
+                                <stop offset="100%" style="stop-color:#FFD4C4"/>
+                            </linearGradient>
+                            <linearGradient id="skinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFD4C4"/>
+                                <stop offset="100%" style="stop-color:#FFC4B0"/>
+                            </linearGradient>
+                            
+                            <!-- Eye Gradients -->
+                            <radialGradient id="eyeGradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#4A90D9"/>
+                                <stop offset="70%" style="stop-color:#2E5C8A"/>
+                                <stop offset="100%" style="stop-color:#1A3A5C"/>
+                            </radialGradient>
+                            
+                            <!-- Hair Gradients -->
+                            <linearGradient id="hairGradientPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFB6C1"/>
+                                <stop offset="50%" style="stop-color:#FF69B4"/>
+                                <stop offset="100%" style="stop-color:#FF1493"/>
+                            </linearGradient>
+                            
+                            <!-- Blush -->
+                            <radialGradient id="blushGradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.6"/>
+                                <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0"/>
+                            </radialGradient>
+                            
+                            <!-- Shadow Filter -->
+                            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                                <feOffset dx="2" dy="2" result="offsetblur"/>
+                                <feComponentTransfer>
+                                    <feFuncA type="linear" slope="0.3"/>
+                                </feComponentTransfer>
+                                <feMerge>
+                                    <feMergeNode/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Back Hair Layer -->
+                        <g id="back-hair-group">
+                            <!-- Dynamic back hair will be inserted here -->
+                        </g>
+
+                        <!-- Body Base -->
+                        <g id="body-group">
+                            <!-- Neck -->
+                            <path d="M185 180 L185 200 L215 200 L215 180 Z" fill="url(#skinShadow)"/>
+                            
+                            <!-- Torso -->
+                            <ellipse cx="200" cy="240" rx="45" ry="55" fill="url(#skinGradient)"/>
+                            
+                            <!-- Arms -->
+                            <ellipse cx="150" cy="230" rx="18" ry="40" fill="url(#skinGradient)" transform="rotate(15 150 230)"/>
+                            <ellipse cx="250" cy="230" rx="18" ry="40" fill="url(#skinGradient)" transform="rotate(-15 250 230)"/>
+                            
+                            <!-- Hands -->
+                            <circle cx="145" cy="265" r="12" fill="url(#skinGradient)"/>
+                            <circle cx="255" cy="265" r="12" fill="url(#skinGradient)"/>
+                            
+                            <!-- Legs -->
+                            <ellipse cx="180" cy="320" rx="15" ry="50" fill="url(#skinGradient)"/>
+                            <ellipse cx="220" cy="320" rx="15" ry="50" fill="url(#skinGradient)"/>
+                            
+                            <!-- Feet -->
+                            <ellipse cx="180" cy="370" rx="12" ry="8" fill="url(#skinGradient)"/>
+                            <ellipse cx="220" cy="370" rx="12" ry="8" fill="url(#skinGradient)"/>
+                        </g>
+
+                        <!-- Clothes Layer -->
+                        <g id="clothes-group">
+                            <!-- Dynamic clothes will be inserted here -->
+                        </g>
+
+                        <!-- Head Group -->
+                        <g id="head-group">
+                            <!-- Face Shape -->
+                            <ellipse cx="200" cy="130" rx="70" ry="65" fill="url(#skinGradient)"/>
+                            
+                            <!-- Ears -->
+                            <ellipse cx="130" cy="130" rx="12" ry="18" fill="url(#skinGradient)"/>
+                            <ellipse cx="270" cy="130" rx="12" ry="18" fill="url(#skinGradient)"/>
+                            
+                            <!-- Blush -->
+                            <ellipse cx="155" cy="150" rx="15" ry="10" fill="url(#blushGradient)"/>
+                            <ellipse cx="245" cy="150" rx="15" ry="10" fill="url(#blushGradient)"/>
+                            
+                            <!-- Eyes -->
+                            <g id="eyes">
+                                <!-- Left Eye -->
+                                <g class="eye left-eye">
+                                    <ellipse cx="170" cy="125" rx="18" ry="22" fill="url(#eyeGradient)"/>
+                                    <circle cx="175" cy="118" r="6" fill="white" opacity="0.9"/>
+                                    <circle cx="165" cy="132" r="3" fill="white" opacity="0.6"/>
+                                    <ellipse cx="170" cy="125" rx="22" ry="26" fill="none" stroke="#2E5C8A" stroke-width="2"/>
+                                    <!-- Eyelashes -->
+                                    <path d="M148 115 Q155 105 170 103" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M145 118 Q148 110 152 108" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+                                </g>
+                                
+                                <!-- Right Eye -->
+                                <g class="eye right-eye">
+                                    <ellipse cx="230" cy="125" rx="18" ry="22" fill="url(#eyeGradient)"/>
+                                    <circle cx="235" cy="118" r="6" fill="white" opacity="0.9"/>
+                                    <circle cx="225" cy="132" r="3" fill="white" opacity="0.6"/>
+                                    <ellipse cx="230" cy="125" rx="22" ry="26" fill="none" stroke="#2E5C8A" stroke-width="2"/>
+                                    <!-- Eyelashes -->
+                                    <path d="M252 115 Q245 105 230 103" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M255 118 Q252 110 248 108" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                            
+                            <!-- Eyebrows -->
+                            <path d="M155 95 Q170 90 185 95" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M215 95 Q230 90 245 95" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linecap="round"/>
+                            
+                            <!-- Nose -->
+                            <ellipse cx="200" cy="145" rx="3" ry="2" fill="#E8A090"/>
+                            
+                            <!-- Mouth -->
+                            <path d="M190 160 Q200 168 210 160" fill="none" stroke="#D47070" stroke-width="2.5" stroke-linecap="round"/>
+                            
+                            <!-- Front Hair Layer -->
+                            <g id="front-hair-group">
+                                <!-- Dynamic front hair will be inserted here -->
+                            </g>
+                        </g>
+
+                        <!-- Accessories Layer -->
+                        <g id="accessories-group">
+                            <!-- Dynamic accessories will be inserted here -->
+                        </g>
+
+                        <!-- Shoes Layer -->
+                        <g id="shoes-group">
+                            <!-- Dynamic shoes will be inserted here -->
+                        </g>
+                    </svg>
+                </div>
+                
+                <button id="save-btn" class="save-button">
+                    📸 Save Character
+                </button>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <!-- Category Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-category="hair">💇 Hair</button>
+                    <button class="tab-btn" data-category="clothes">👗 Clothes</button>
+                    <button class="tab-btn" data-category="shoes">👠 Shoes</button>
+                    <button class="tab-btn" data-category="accessories">🎀 Accessories</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Hair Tab -->
+                    <div id="hair-tab" class="category-panel active">
+                        <h3>Choose Hairstyle</h3>
+                        <div class="options-grid" id="hair-options">
+                            <!-- Hair options will be generated by JS -->
+                        </div>
+                        <div class="color-picker-section">
+                            <h4>Hair Color</h4>
+                            <div class="color-grid" id="hair-colors">
+                                <!-- Color options -->
+                            </div>
+                            <input type="color" id="hair-custom-color" class="custom-color" value="#FFB6C1">
+                        </div>
+                    </div>
+
+                    <!-- Clothes Tab -->
+                    <div id="clothes-tab" class="category-panel">
+                        <h3>Choose Outfit</h3>
+                        <div class="options-grid" id="clothes-options">
+                            <!-- Clothes options -->
+                        </div>
+                        <div class="color-picker-section">
+                            <h4>Outfit Color</h4>
+                            <div class="color-grid" id="clothes-colors"></div>
+                            <input type="color" id="clothes-custom-color" class="custom-color" value="#FF69B4">
+                        </div>
+                    </div>
+
+                    <!-- Shoes Tab -->
+                    <div id="shoes-tab" class="category-panel">
+                        <h3>Choose Shoes</h3>
+                        <div class="options-grid" id="shoes-options">
+                            <!-- Shoes options -->
+                        </div>
+                        <div class="color-picker-section">
+                            <h4>Shoes Color</h4>
+                            <div class="color-grid" id="shoes-colors"></div>
+                            <input type="color" id="shoes-custom-color" class="custom-color" value="#FF1493">
+                        </div>
+                    </div>
+
+                    <!-- Accessories Tab -->
+                    <div id="accessories-tab" class="category-panel">
+                        <h3>Choose Accessories</h3>
+                        <div class="options-grid" id="accessories-options">
+                            <!-- Accessories options -->
+                        </div>
+                        <div class="color-picker-section">
+                            <h4>Accessory Color</h4>
+                            <div class="color-grid" id="accessories-colors"></div>
+                            <input type="color" id="accessories-custom-color" class="custom-color" value="#FFD700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button id="reset-btn" class="reset-button">
+                    🔄 Reset All
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden canvas for export -->
+    <canvas id="export-canvas" style="display: none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
