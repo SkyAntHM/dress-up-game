@@ -17,151 +17,25 @@
             <!-- Character Preview Panel -->
             <div class="preview-panel">
                 <div class="character-container" id="character-container">
-                    <svg id="character-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <!-- Skin Gradients -->
-                            <linearGradient id="skinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#FFE4D6"/>
-                                <stop offset="100%" style="stop-color:#FFD4C4"/>
-                            </linearGradient>
-                            <linearGradient id="skinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" style="stop-color:#FFD4C4"/>
-                                <stop offset="100%" style="stop-color:#FFC4B0"/>
-                            </linearGradient>
-                            
-                            <!-- Eye Gradients -->
-                            <radialGradient id="eyeGradient" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" style="stop-color:#4A90D9"/>
-                                <stop offset="70%" style="stop-color:#2E5C8A"/>
-                                <stop offset="100%" style="stop-color:#1A3A5C"/>
-                            </radialGradient>
-                            
-                            <!-- Hair Gradients -->
-                            <linearGradient id="hairGradientPink" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#FFB6C1"/>
-                                <stop offset="50%" style="stop-color:#FF69B4"/>
-                                <stop offset="100%" style="stop-color:#FF1493"/>
-                            </linearGradient>
-                            
-                            <!-- Blush -->
-                            <radialGradient id="blushGradient" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.6"/>
-                                <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0"/>
-                            </radialGradient>
-                            
-                            <!-- Shadow Filter -->
-                            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
-                                <feOffset dx="2" dy="2" result="offsetblur"/>
-                                <feComponentTransfer>
-                                    <feFuncA type="linear" slope="0.3"/>
-                                </feComponentTransfer>
-                                <feMerge>
-                                    <feMergeNode/>
-                                    <feMergeNode in="SourceGraphic"/>
-                                </feMerge>
-                            </filter>
-                        </defs>
-
-                        <!-- Back Hair Layer -->
-                        <g id="back-hair-group">
-                            <!-- Dynamic back hair will be inserted here -->
-                        </g>
-
-                        <!-- Body Base -->
-                        <g id="body-group">
-                            <!-- Neck -->
-                            <path d="M185 180 L185 200 L215 200 L215 180 Z" fill="url(#skinShadow)"/>
-                            
-                            <!-- Torso -->
-                            <ellipse cx="200" cy="240" rx="45" ry="55" fill="url(#skinGradient)"/>
-                            
-                            <!-- Arms -->
-                            <ellipse cx="150" cy="230" rx="18" ry="40" fill="url(#skinGradient)" transform="rotate(15 150 230)"/>
-                            <ellipse cx="250" cy="230" rx="18" ry="40" fill="url(#skinGradient)" transform="rotate(-15 250 230)"/>
-                            
-                            <!-- Hands -->
-                            <circle cx="145" cy="265" r="12" fill="url(#skinGradient)"/>
-                            <circle cx="255" cy="265" r="12" fill="url(#skinGradient)"/>
-                            
-                            <!-- Legs -->
-                            <ellipse cx="180" cy="320" rx="15" ry="50" fill="url(#skinGradient)"/>
-                            <ellipse cx="220" cy="320" rx="15" ry="50" fill="url(#skinGradient)"/>
-                            
-                            <!-- Feet -->
-                            <ellipse cx="180" cy="370" rx="12" ry="8" fill="url(#skinGradient)"/>
-                            <ellipse cx="220" cy="370" rx="12" ry="8" fill="url(#skinGradient)"/>
-                        </g>
-
-                        <!-- Clothes Layer -->
-                        <g id="clothes-group">
-                            <!-- Dynamic clothes will be inserted here -->
-                        </g>
-
-                        <!-- Head Group -->
-                        <g id="head-group">
-                            <!-- Face Shape -->
-                            <ellipse cx="200" cy="130" rx="70" ry="65" fill="url(#skinGradient)"/>
-                            
-                            <!-- Ears -->
-                            <ellipse cx="130" cy="130" rx="12" ry="18" fill="url(#skinGradient)"/>
-                            <ellipse cx="270" cy="130" rx="12" ry="18" fill="url(#skinGradient)"/>
-                            
-                            <!-- Blush -->
-                            <ellipse cx="155" cy="150" rx="15" ry="10" fill="url(#blushGradient)"/>
-                            <ellipse cx="245" cy="150" rx="15" ry="10" fill="url(#blushGradient)"/>
-                            
-                            <!-- Eyes -->
-                            <g id="eyes">
-                                <!-- Left Eye -->
-                                <g class="eye left-eye">
-                                    <ellipse cx="170" cy="125" rx="18" ry="22" fill="url(#eyeGradient)"/>
-                                    <circle cx="175" cy="118" r="6" fill="white" opacity="0.9"/>
-                                    <circle cx="165" cy="132" r="3" fill="white" opacity="0.6"/>
-                                    <ellipse cx="170" cy="125" rx="22" ry="26" fill="none" stroke="#2E5C8A" stroke-width="2"/>
-                                    <!-- Eyelashes -->
-                                    <path d="M148 115 Q155 105 170 103" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                                    <path d="M145 118 Q148 110 152 108" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
-                                </g>
-                                
-                                <!-- Right Eye -->
-                                <g class="eye right-eye">
-                                    <ellipse cx="230" cy="125" rx="18" ry="22" fill="url(#eyeGradient)"/>
-                                    <circle cx="235" cy="118" r="6" fill="white" opacity="0.9"/>
-                                    <circle cx="225" cy="132" r="3" fill="white" opacity="0.6"/>
-                                    <ellipse cx="230" cy="125" rx="22" ry="26" fill="none" stroke="#2E5C8A" stroke-width="2"/>
-                                    <!-- Eyelashes -->
-                                    <path d="M252 115 Q245 105 230 103" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
-                                    <path d="M255 118 Q252 110 248 108" fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"/>
-                                </g>
-                            </g>
-                            
-                            <!-- Eyebrows -->
-                            <path d="M155 95 Q170 90 185 95" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M215 95 Q230 90 245 95" fill="none" stroke="#8B4513" stroke-width="2.5" stroke-linecap="round"/>
-                            
-                            <!-- Nose -->
-                            <ellipse cx="200" cy="145" rx="3" ry="2" fill="#E8A090"/>
-                            
-                            <!-- Mouth -->
-                            <path id="mouth" d="M190 160 Q200 168 210 160" fill="none" stroke="#D47070" stroke-width="2.5" stroke-linecap="round"/>
-                            
-                            <!-- Front Hair Layer -->
-                            <g id="front-hair-group">
-                                <!-- Dynamic front hair will be inserted here -->
-                            </g>
-                        </g>
-
-                        <!-- Accessories Layer -->
-                        <g id="accessories-group">
-                            <!-- Dynamic accessories will be inserted here -->
-                        </g>
-
+                    <div class="character-wrapper" id="character-wrapper">
+                        <!-- Base Character -->
+                        <img src="assets/character_base.png" alt="基础角色" class="character-layer character-base" id="character-base">
+                        
+                        <!-- Hair Layer -->
+                        <img src="assets/hair_long.png" alt="发型" class="character-layer character-hair" id="character-hair">
+                        
+                        <!-- Dress Layer -->
+                        <img src="assets/dress_cute.png" alt="服装" class="character-layer character-dress" id="character-dress">
+                        
                         <!-- Shoes Layer -->
-                        <g id="shoes-group">
-                            <!-- Dynamic shoes will be inserted here -->
-                        </g>
-                    </svg>
+                        <img src="assets/shoes_ballet.png" alt="鞋子" class="character-layer character-shoes" id="character-shoes">
+                        
+                        <!-- Accessories Layer -->
+                        <img src="assets/accessories_bow.png" alt="配饰" class="character-layer character-accessories" id="character-accessories">
+                    </div>
+                    
+                    <!-- Sparkle Container -->
+                    <div class="sparkle-container" id="sparkle-container"></div>
                 </div>
                 
                 <!-- Background Switcher -->
@@ -211,13 +85,18 @@
                     <div id="hair-tab" class="category-panel active">
                         <h3>选择发型</h3>
                         <div class="options-grid" id="hair-options">
-                            <!-- Hair options will be generated by JS -->
+                            <div class="option-item selected" data-key="long" data-category="hair">
+                                <div class="option-preview hair-preview" style="background-image: url('assets/hair_long.png')"></div>
+                                <span class="option-label">长发飘飘</span>
+                            </div>
+                            <div class="option-item" data-key="short" data-category="hair">
+                                <div class="option-preview hair-preview" style="background-image: url('assets/hair_short.png')"></div>
+                                <span class="option-label">俏皮短发</span>
+                            </div>
                         </div>
                         <div class="color-picker-section">
-                            <h4>发色</h4>
-                            <div class="color-grid" id="hair-colors">
-                                <!-- Color options -->
-                            </div>
+                            <h4>发色调整</h4>
+                            <div class="color-grid" id="hair-colors"></div>
                             <input type="color" id="hair-custom-color" class="custom-color" value="#FFB6C1">
                         </div>
                     </div>
@@ -226,7 +105,18 @@
                     <div id="clothes-tab" class="category-panel">
                         <h3>选择服装</h3>
                         <div class="options-grid" id="clothes-options">
-                            <!-- Clothes options -->
+                            <div class="option-item selected" data-key="cute" data-category="clothes">
+                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_cute.png')"></div>
+                                <span class="option-label">可爱连衣裙</span>
+                            </div>
+                            <div class="option-item" data-key="school" data-category="clothes">
+                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_school.png')"></div>
+                                <span class="option-label">学院制服</span>
+                            </div>
+                            <div class="option-item" data-key="sweater" data-category="clothes">
+                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_sweater.png')"></div>
+                                <span class="option-label">温暖毛衣</span>
+                            </div>
                         </div>
                         <div class="color-picker-section">
                             <h4>服装颜色</h4>
@@ -239,7 +129,14 @@
                     <div id="shoes-tab" class="category-panel">
                         <h3>选择鞋子</h3>
                         <div class="options-grid" id="shoes-options">
-                            <!-- Shoes options -->
+                            <div class="option-item selected" data-key="ballet" data-category="shoes">
+                                <div class="option-preview shoes-preview" style="background-image: url('assets/shoes_ballet.png')"></div>
+                                <span class="option-label">芭蕾鞋</span>
+                            </div>
+                            <div class="option-item" data-key="sneakers" data-category="shoes">
+                                <div class="option-preview shoes-preview" style="background-image: url('assets/shoes_sneakers.png')"></div>
+                                <span class="option-label">运动鞋</span>
+                            </div>
                         </div>
                         <div class="color-picker-section">
                             <h4>鞋子颜色</h4>
@@ -252,7 +149,18 @@
                     <div id="accessories-tab" class="category-panel">
                         <h3>选择配饰</h3>
                         <div class="options-grid" id="accessories-options">
-                            <!-- Accessories options -->
+                            <div class="option-item selected" data-key="bow" data-category="accessories">
+                                <div class="option-preview accessories-preview" style="background-image: url('assets/accessories_bow.png')"></div>
+                                <span class="option-label">蝴蝶结</span>
+                            </div>
+                            <div class="option-item" data-key="glasses" data-category="accessories">
+                                <div class="option-preview accessories-preview" style="background-image: url('assets/accessories_glasses.png')"></div>
+                                <span class="option-label">眼镜</span>
+                            </div>
+                            <div class="option-item" data-key="none" data-category="accessories">
+                                <div class="option-preview no-accessories">❌</div>
+                                <span class="option-label">无配饰</span>
+                            </div>
                         </div>
                         <div class="color-picker-section">
                             <h4>配饰颜色</h4>
@@ -270,8 +178,8 @@
         </main>
     </div>
 
-    <!-- Hidden canvas for export -->
-    <canvas id="export-canvas" style="display: none;"></canvas>
+    <!-- Particle Container for Save Effect -->
+    <div class="particle-container" id="particle-container"></div>
 
     <script src="app.js"></script>
 </body>
