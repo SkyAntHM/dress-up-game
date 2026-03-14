@@ -8,140 +8,231 @@
 </head>
 <body>
     <div class="game-container">
+        <!-- Header -->
         <header class="game-header">
             <h1>✨ 可爱换装 ✨</h1>
             <p class="subtitle">打造你的专属动漫女孩！</p>
         </header>
 
         <main class="game-main">
-            <!-- Character Preview Panel -->
-            <div class="preview-panel">
-                <div class="character-container" id="character-container">
-                    <div class="character-wrapper" id="character-wrapper">
-                        <!-- Base Character -->
-                        <img src="assets/character_base.png" alt="基础角色" class="character-layer character-base" id="character-base">
+            <!-- Left Panel - Character Preview -->
+            <div class="preview-section">
+                <div class="preview-panel">
+                    <!-- Character Frame -->
+                    <div class="character-frame" id="character-frame">
+                        <div class="character-container" id="character-container">
+                            <!-- Base Character Image -->
+                            <div class="character-base-wrapper" id="character-base-wrapper">
+                                <img src="assets/character_base.png" alt="基础角色" class="character-base" id="character-base">
+                                
+                                <!-- SVG Expression Overlay -->
+                                <svg class="expression-overlay" id="expression-overlay" viewBox="0 0 200 200">
+                                    <!-- Eyes -->
+                                    <g id="eyes-group" class="eyes happy">
+                                        <ellipse cx="75" cy="85" rx="8" ry="10" fill="#333"/>
+                                        <ellipse cx="125" cy="85" rx="8" ry="10" fill="#333"/>
+                                        <!-- Eye highlights -->
+                                        <circle cx="77" cy="82" r="3" fill="white"/>
+                                        <circle cx="127" cy="82" r="3" fill="white"/>
+                                    </g>
+                                    <!-- Mouth -->
+                                    <path id="mouth" class="mouth happy" d="M 85 105 Q 100 115 115 105" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                    <!-- Blush -->
+                                    <ellipse cx="65" cy="100" rx="10" ry="6" fill="#FFB6C1" opacity="0.6"/>
+                                    <ellipse cx="135" cy="100" rx="10" ry="6" fill="#FFB6C1" opacity="0.6"/>
+                                </svg>
+                            </div>
+                            
+                            <!-- Accessory Overlay Layer -->
+                            <div class="accessory-layer" id="accessory-layer">
+                                <img src="assets/accessories_bow.png" alt="配饰" class="accessory-img" id="accessory-img" data-type="bow">
+                            </div>
+                            
+                            <!-- Sparkle Effects Container -->
+                            <div class="sparkle-container" id="sparkle-container"></div>
+                        </div>
                         
-                        <!-- Hair Layer -->
-                        <img src="assets/hair_long.png" alt="发型" class="character-layer character-hair" id="character-hair">
-                        
-                        <!-- Dress Layer -->
-                        <img src="assets/dress_cute.png" alt="服装" class="character-layer character-dress" id="character-dress">
-                        
-                        <!-- Shoes Layer -->
-                        <img src="assets/shoes_ballet.png" alt="鞋子" class="character-layer character-shoes" id="character-shoes">
-                        
-                        <!-- Accessories Layer -->
-                        <img src="assets/accessories_bow.png" alt="配饰" class="character-layer character-accessories" id="character-accessories">
+                        <!-- Selected Outfit Preview -->
+                        <div class="outfit-preview-panel" id="outfit-preview-panel">
+                            <div class="outfit-thumbnail">
+                                <img src="assets/character_base.png" alt="当前套装" id="current-outfit-img">
+                            </div>
+                            <div class="outfit-info">
+                                <span class="outfit-label">当前套装</span>
+                                <span class="outfit-name" id="current-outfit-name">粉色洛丽塔</span>
+                            </div>
+                        </div>
                     </div>
                     
-                    <!-- Sparkle Container -->
-                    <div class="sparkle-container" id="sparkle-container"></div>
-                </div>
-                
-                <!-- Background Switcher -->
-                <div class="background-switcher">
-                    <span>背景：</span>
-                    <div class="bg-options">
-                        <button class="bg-btn active" data-bg="pink" style="background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);"></button>
-                        <button class="bg-btn" data-bg="blue" style="background: linear-gradient(135deg, #e8f4ff 0%, #d0e8ff 100%);"></button>
-                        <button class="bg-btn" data-bg="purple" style="background: linear-gradient(135deg, #f0e8ff 0%, #e8d8ff 100%);"></button>
-                        <button class="bg-btn" data-bg="green" style="background: linear-gradient(135deg, #e8fff0 0%, #d0ffe0 100%);"></button>
-                        <button class="bg-btn" data-bg="yellow" style="background: linear-gradient(135deg, #fffbe8 0%, #fff5d0 100%);"></button>
-                        <button class="bg-btn" data-bg="dark" style="background: linear-gradient(135deg, #2a1f3d 0%, #1a1025 100%);"></button>
+                    <!-- Background Switcher -->
+                    <div class="control-group">
+                        <span class="control-label">🎨 背景颜色</span>
+                        <div class="bg-options">
+                            <button class="bg-btn active" data-bg="pink" style="background: linear-gradient(135deg, #ffeef8 0%, #ffd0e8 100%);"></button>
+                            <button class="bg-btn" data-bg="blue" style="background: linear-gradient(135deg, #e8f4ff 0%, #c8e0ff 100%);"></button>
+                            <button class="bg-btn" data-bg="purple" style="background: linear-gradient(135deg, #f0e8ff 0%, #e0d0ff 100%);"></button>
+                            <button class="bg-btn" data-bg="green" style="background: linear-gradient(135deg, #e8fff0 0%, #c8ffd8 100%);"></button>
+                            <button class="bg-btn" data-bg="yellow" style="background: linear-gradient(135deg, #fffbe8 0%, #fff0c0 100%);"></button>
+                            <button class="bg-btn" data-bg="dark" style="background: linear-gradient(135deg, #3a2f4d 0%, #2a1f3d 100%);"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Expression Switcher -->
+                    <div class="control-group">
+                        <span class="control-label">😊 表情选择</span>
+                        <div class="expr-options">
+                            <button class="expr-btn active" data-expr="happy" title="开心">😊</button>
+                            <button class="expr-btn" data-expr="smile" title="微笑">🙂</button>
+                            <button class="expr-btn" data-expr="wink" title="眨眼">😉</button>
+                            <button class="expr-btn" data-expr="surprised" title="惊讶">😮</button>
+                            <button class="expr-btn" data-expr="love" title="喜欢">😍</button>
+                            <button class="expr-btn" data-expr="sleepy" title="困倦">😴</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="save-btn" class="save-button">
+                            <span class="btn-icon">📸</span>
+                            <span class="btn-text">保存形象</span>
+                        </button>
+                        <button id="reset-btn" class="reset-button">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">重置</span>
+                        </button>
                     </div>
                 </div>
-                
-                <!-- Expression Switcher -->
-                <div class="expression-switcher">
-                    <span>表情：</span>
-                    <div class="expr-options">
-                        <button class="expr-btn active" data-expr="happy" title="开心">😊</button>
-                        <button class="expr-btn" data-expr="smile" title="微笑">🙂</button>
-                        <button class="expr-btn" data-expr="wink" title="眨眼">😉</button>
-                        <button class="expr-btn" data-expr="surprised" title="惊讶">😮</button>
-                        <button class="expr-btn" data-expr="love" title="喜欢">😍</button>
-                        <button class="expr-btn" data-expr="sleepy" title="困倦">😴</button>
-                    </div>
-                </div>
-                
-                <button id="save-btn" class="save-button">
-                    📸 保存形象
-                </button>
             </div>
 
-            <!-- Controls Panel -->
-            <div class="controls-panel">
+            <!-- Right Panel - Controls -->
+            <div class="controls-section">
+                <!-- Current Outfit Summary -->
+                <div class="summary-panel">
+                    <h3>👗 当前搭配</h3>
+                    <div class="summary-list" id="summary-list">
+                        <div class="summary-item" data-type="outfit">
+                            <span class="summary-icon">👗</span>
+                            <span class="summary-label">套装：</span>
+                            <span class="summary-value" id="summary-outfit">粉色洛丽塔</span>
+                        </div>
+                        <div class="summary-item" data-type="accessory">
+                            <span class="summary-icon">🎀</span>
+                            <span class="summary-label">配饰：</span>
+                            <span class="summary-value" id="summary-accessory">蝴蝶结</span>
+                        </div>
+                        <div class="summary-item" data-type="color">
+                            <span class="summary-icon">🎨</span>
+                            <span class="summary-label">色调：</span>
+                            <span class="summary-value">
+                                <span class="color-dot" id="summary-color-dot" style="background: #FFB6C1;"></span>
+                                <span id="summary-color-name">粉色</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Category Tabs -->
                 <div class="tabs">
-                    <button class="tab-btn active" data-category="hair">💇 发型</button>
-                    <button class="tab-btn" data-category="clothes">👗 服装</button>
-                    <button class="tab-btn" data-category="shoes">👠 鞋子</button>
+                    <button class="tab-btn active" data-category="outfits">👗 套装</button>
                     <button class="tab-btn" data-category="accessories">🎀 配饰</button>
                 </div>
 
                 <!-- Tab Content -->
                 <div class="tab-content">
-                    <!-- Hair Tab -->
-                    <div id="hair-tab" class="category-panel active">
-                        <h3>选择发型</h3>
-                        <div class="options-grid" id="hair-options">
-                            <div class="option-item selected" data-key="long" data-category="hair">
-                                <div class="option-preview hair-preview" style="background-image: url('assets/hair_long.png')"></div>
+                    <!-- Outfits Tab -->
+                    <div id="outfits-tab" class="category-panel active">
+                        <h3>选择套装风格</h3>
+                        <div class="options-grid" id="outfits-options">
+                            <div class="option-item selected" data-key="base" data-name="粉色洛丽塔">
+                                <div class="option-image">
+                                    <img src="assets/character_base.png" alt="基础套装">
+                                </div>
+                                <span class="option-label">粉色洛丽塔</span>
+                            </div>
+                            <div class="option-item" data-key="hair_long" data-name="长发飘飘">
+                                <div class="option-image">
+                                    <img src="assets/hair_long.png" alt="长发">
+                                </div>
                                 <span class="option-label">长发飘飘</span>
                             </div>
-                            <div class="option-item" data-key="short" data-category="hair">
-                                <div class="option-preview hair-preview" style="background-image: url('assets/hair_short.png')"></div>
+                            <div class="option-item" data-key="hair_short" data-name="俏皮短发">
+                                <div class="option-image">
+                                    <img src="assets/hair_short.png" alt="短发">
+                                </div>
                                 <span class="option-label">俏皮短发</span>
                             </div>
-                        </div>
-                        <div class="color-picker-section">
-                            <h4>发色调整</h4>
-                            <div class="color-grid" id="hair-colors"></div>
-                            <input type="color" id="hair-custom-color" class="custom-color" value="#FFB6C1">
-                        </div>
-                    </div>
-
-                    <!-- Clothes Tab -->
-                    <div id="clothes-tab" class="category-panel">
-                        <h3>选择服装</h3>
-                        <div class="options-grid" id="clothes-options">
-                            <div class="option-item selected" data-key="cute" data-category="clothes">
-                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_cute.png')"></div>
+                            <div class="option-item" data-key="dress_cute" data-name="可爱连衣裙">
+                                <div class="option-image">
+                                    <img src="assets/dress_cute.png" alt="可爱连衣裙">
+                                </div>
                                 <span class="option-label">可爱连衣裙</span>
                             </div>
-                            <div class="option-item" data-key="school" data-category="clothes">
-                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_school.png')"></div>
+                            <div class="option-item" data-key="dress_school" data-name="学院制服">
+                                <div class="option-image">
+                                    <img src="assets/dress_school.png" alt="学院制服">
+                                </div>
                                 <span class="option-label">学院制服</span>
                             </div>
-                            <div class="option-item" data-key="sweater" data-category="clothes">
-                                <div class="option-preview clothes-preview" style="background-image: url('assets/dress_sweater.png')"></div>
+                            <div class="option-item" data-key="dress_sweater" data-name="温暖毛衣">
+                                <div class="option-image">
+                                    <img src="assets/dress_sweater.png" alt="温暖毛衣">
+                                </div>
                                 <span class="option-label">温暖毛衣</span>
                             </div>
-                        </div>
-                        <div class="color-picker-section">
-                            <h4>服装颜色</h4>
-                            <div class="color-grid" id="clothes-colors"></div>
-                            <input type="color" id="clothes-custom-color" class="custom-color" value="#FF69B4">
-                        </div>
-                    </div>
-
-                    <!-- Shoes Tab -->
-                    <div id="shoes-tab" class="category-panel">
-                        <h3>选择鞋子</h3>
-                        <div class="options-grid" id="shoes-options">
-                            <div class="option-item selected" data-key="ballet" data-category="shoes">
-                                <div class="option-preview shoes-preview" style="background-image: url('assets/shoes_ballet.png')"></div>
-                                <span class="option-label">芭蕾鞋</span>
+                            <div class="option-item" data-key="shoes_ballet" data-name="芭蕾鞋款">
+                                <div class="option-image">
+                                    <img src="assets/shoes_ballet.png" alt="芭蕾鞋">
+                                </div>
+                                <span class="option-label">芭蕾鞋款</span>
                             </div>
-                            <div class="option-item" data-key="sneakers" data-category="shoes">
-                                <div class="option-preview shoes-preview" style="background-image: url('assets/shoes_sneakers.png')"></div>
-                                <span class="option-label">运动鞋</span>
+                            <div class="option-item" data-key="shoes_sneakers" data-name="运动风">
+                                <div class="option-image">
+                                    <img src="assets/shoes_sneakers.png" alt="运动鞋">
+                                </div>
+                                <span class="option-label">运动风</span>
                             </div>
                         </div>
-                        <div class="color-picker-section">
-                            <h4>鞋子颜色</h4>
-                            <div class="color-grid" id="shoes-colors"></div>
-                            <input type="color" id="shoes-custom-color" class="custom-color" value="#FF1493">
+                        
+                        <!-- Color Picker -->
+                        <div class="color-section">
+                            <h4>🎨 颜色调整</h4>
+                            <div class="color-controls">
+                                <div class="preset-colors">
+                                    <div class="color-option selected" data-color="#FFB6C1" style="background: #FFB6C1;"></div>
+                                    <div class="color-option" data-color="#FF69B4" style="background: #FF69B4;"></div>
+                                    <div class="color-option" data-color="#FF1493" style="background: #FF1493;"></div>
+                                    <div class="color-option" data-color="#FFA500" style="background: #FFA500;"></div>
+                                    <div class="color-option" data-color="#FFD700" style="background: #FFD700;"></div>
+                                    <div class="color-option" data-color="#32CD32" style="background: #32CD32;"></div>
+                                    <div class="color-option" data-color="#00CED1" style="background: #00CED1;"></div>
+                                    <div class="color-option" data-color="#4169E1" style="background: #4169E1;"></div>
+                                    <div class="color-option" data-color="#9370DB" style="background: #9370DB;"></div>
+                                    <div class="color-option" data-color="#FF6B6B" style="background: #FF6B6B;"></div>
+                                    <div class="color-option" data-color="#4ECDC4" style="background: #4ECDC4;"></div>
+                                    <div class="color-option" data-color="#95E1D3" style="background: #95E1D3;"></div>
+                                </div>
+                                <div class="custom-color-wrapper">
+                                    <input type="color" id="custom-color" value="#FFB6C1">
+                                    <span>自定义颜色</span>
+                                </div>
+                                <div class="filter-controls">
+                                    <div class="filter-slider">
+                                        <label>色相旋转</label>
+                                        <input type="range" id="hue-slider" min="-180" max="180" value="0">
+                                        <span id="hue-value">0°</span>
+                                    </div>
+                                    <div class="filter-slider">
+                                        <label>饱和度</label>
+                                        <input type="range" id="saturate-slider" min="0" max="200" value="100">
+                                        <span id="saturate-value">100%</span>
+                                    </div>
+                                    <div class="filter-slider">
+                                        <label>亮度</label>
+                                        <input type="range" id="brightness-slider" min="50" max="150" value="100">
+                                        <span id="brightness-value">100%</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -149,37 +240,36 @@
                     <div id="accessories-tab" class="category-panel">
                         <h3>选择配饰</h3>
                         <div class="options-grid" id="accessories-options">
-                            <div class="option-item selected" data-key="bow" data-category="accessories">
-                                <div class="option-preview accessories-preview" style="background-image: url('assets/accessories_bow.png')"></div>
+                            <div class="option-item selected" data-key="bow" data-name="蝴蝶结">
+                                <div class="option-image">
+                                    <img src="assets/accessories_bow.png" alt="蝴蝶结">
+                                </div>
                                 <span class="option-label">蝴蝶结</span>
                             </div>
-                            <div class="option-item" data-key="glasses" data-category="accessories">
-                                <div class="option-preview accessories-preview" style="background-image: url('assets/accessories_glasses.png')"></div>
+                            <div class="option-item" data-key="glasses" data-name="眼镜">
+                                <div class="option-image">
+                                    <img src="assets/accessories_glasses.png" alt="眼镜">
+                                </div>
                                 <span class="option-label">眼镜</span>
                             </div>
-                            <div class="option-item" data-key="none" data-category="accessories">
-                                <div class="option-preview no-accessories">❌</div>
+                            <div class="option-item" data-key="none" data-name="无配饰">
+                                <div class="option-image no-accessory">❌</div>
                                 <span class="option-label">无配饰</span>
                             </div>
                         </div>
-                        <div class="color-picker-section">
-                            <h4>配饰颜色</h4>
-                            <div class="color-grid" id="accessories-colors"></div>
-                            <input type="color" id="accessories-custom-color" class="custom-color" value="#FFD700">
-                        </div>
                     </div>
                 </div>
-
-                <!-- Reset Button -->
-                <button id="reset-btn" class="reset-button">
-                    🔄 重置全部
-                </button>
             </div>
         </main>
     </div>
 
-    <!-- Particle Container for Save Effect -->
+    <!-- Particle Container -->
     <div class="particle-container" id="particle-container"></div>
+
+    <!-- Dance Overlay -->
+    <div class="dance-overlay" id="dance-overlay">
+        <div class="dance-text">🎉 保存成功！🎉</div>
+    </div>
 
     <script src="app.js"></script>
 </body>
